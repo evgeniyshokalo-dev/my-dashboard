@@ -762,12 +762,14 @@ function accountControls(){
     const name = firebase.user.displayName || firebase.user.email || 'Google-акаунт';
     return `<div class="account-actions">
       <span class="account-name" title="${escapeHtml(firebase.user.email || name)}">☁ ${escapeHtml(name)}</span>
+      <a class="account-btn" href="production.html">Виробництво</a>
       <button class="account-btn connected" onclick="signOut()">Вийти</button>
       <button class="account-btn" title="Налаштування синхронізації" onclick="settingsOpen=true;render()">⚙</button>
     </div>`;
   }
   return `<div class="account-actions">
     <button class="account-btn" onclick="settingsOpen=true;render()">⚙ Синхронізація</button>
+    <a class="account-btn" href="production.html">Виробництво</a>
     <button class="account-btn ${firebase.ready?'connected':''}" onclick="signIn()">Увійти через Google</button>
   </div>`;
 }
